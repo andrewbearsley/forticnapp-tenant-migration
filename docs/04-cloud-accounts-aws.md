@@ -49,19 +49,50 @@ The wizard is called **Automated configuration**. FortiCNAPP runs Terraform for 
 
 If an integration type fails, the wizard removes the resources of that type only. Types that succeeded stay deployed. Fix the cause, then click **Redeploy integrations** on the deployment record.
 
-**Account in an AWS organisation with an organisation trail:** select Configuration and Agentless in the wizard. Connect CloudTrail with the CloudFormation template.
+**Account in an AWS organisation with an organisation trail:** select Configuration and Agentless in the wizard. Connect CloudTrail with [CloudFormation](#connect-an-account-with-cloudformation).
 
 **Rollback:** delete the integration in the new tenant. Then delete the AWS resources listed on its deployment record. Deleting the integration alone leaves the resources running, including the agentless scan schedule.
 
 The wizard tags its resources with the keys `lacework_tag` and `lacework_integration`. The values differ between versions, and both tenants' resources can carry the same tags. Use the deployment record, not the tags alone, to tell them apart.
 
-## Other methods
+## Connect an account with CloudFormation
 
-| Method | Use it when |
+Use CloudFormation if your change process deploys stacks, or if the account receives an AWS organisation trail. A new stack runs next to the old tenant's stacks.
+
+1. In the new tenant, go to **Settings > Integrations > Cloud accounts > Add New**.
+2. Select **AWS**, then **AWS CloudFormation**. Select the integration type.
+3. Download the template, or click **Run CloudFormation Template**. The second option opens the AWS console in the account and region you used last. Check both.
+4. Give the stack a name that the old stacks don't use. Stack names are unique per region.
+5. Keep the default **ResourceNamePrefix**. It is the new tenant's name, so the resource names differ from the old stack's.
+6. For CloudTrail, keep **CreateTrail** set to **Yes**. See [Delete the old stacks](#delete-the-old-stacks) for the reason.
+7. Acknowledge the IAM capabilities, then create the stack. The stack registers the integration in the new tenant. Allow a minute after `CREATE_COMPLETE`.
+8. For EKS audit logs, open the new integration and use **Instrument New Cluster**. It gives a second template, one stack per cluster.
+
+You need `AdministratorAccess` in the account to run the templates. [AWS resources](aws-resources.md#cloudformation-names) lists the names and permissions.
+
+### Run next to the old stacks
+
+| Item | Effect |
 |---|---|
-| CloudFormation | Your change process deploys stacks, or the account receives an organisation trail. Rollback is a stack delete |
-| <a href="https://registry.terraform.io/namespaces/lacework" target="_blank">lacework Terraform modules</a> | You keep infrastructure as code. Rollback is `terraform destroy` |
+| Stack name | Must differ from the old stack in the same region, or the create fails |
+| Resource names | Built from `ResourceNamePrefix`. Different tenants, different names |
+| Registration | FortiCNAPP checks for a duplicate account within one tenant only |
+| ECS service-linked role | An account has one `AWSServiceRoleForECS`. The agentless template tolerates an existing role and uses it |
+| CloudTrail | **CreateTrail = Yes** adds a second multi-region trail. AWS allows five trails per region |
+| Agentless scanning | Adds a second VPC and internet gateway per scanned region. Hosts are scanned twice during the overlap |
+| EKS audit logs | Adds a second subscription filter per log group. A log group takes two at most |
 
-For an existing trail, the <a href="https://registry.terraform.io/modules/lacework/cloudtrail/aws/latest" target="_blank">lacework/cloudtrail/aws</a> module takes `use_existing_cloudtrail`, `bucket_arn`, `use_existing_sns_topic` and `sns_topic_arn`.
+### Delete the old stacks
 
-For an AWS Organizations or Control Tower trail, use the organisation-level integration.
+Deleting an old stack removes nothing that a new stack created. The new integrations keep running, with one exception: a CloudTrail stack with **CreateTrail = No** that points at the old stack's trail. Deleting the old stack removes that trail, its SNS topic and its KMS key, and the new integration stops getting logs. Keep **CreateTrail = Yes**, or point the new stack at a trail that no old stack owns.
+
+After you delete the old stacks:
+
+- Delete the retained resources by hand: the old CloudTrail log bucket, the agentless results bucket and the EKS bucket. The templates keep them on stack delete.
+- Keep `AWSServiceRoleForECS`. ECS uses it, and the template keeps it on delete.
+- Delete the old agentless integration in the old tenant. Configuration, CloudTrail and EKS stacks remove their integration on delete. The agentless stack doesn't.
+- Delete the old per-cluster EKS subscription filter stacks. This frees the filter slot.
+
+## Terraform
+
+The <a href="https://registry.terraform.io/namespaces/lacework" target="_blank">lacework Terraform modules</a> suit teams that keep infrastructure as code. Rollback is `terraform destroy`. For an existing trail, the <a href="https://registry.terraform.io/modules/lacework/cloudtrail/aws/latest" target="_blank">lacework/cloudtrail/aws</a> module takes `use_existing_cloudtrail`, `bucket_arn`, `use_existing_sns_topic` and `sns_topic_arn`.

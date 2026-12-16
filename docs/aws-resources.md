@@ -104,3 +104,18 @@ Reads Kubernetes audit logs from EKS. Turn on audit logging on the clusters firs
 The cross-account role can read objects in the log bucket, subscribe to the SNS topic, and read log group, Firehose and cluster details.
 
 A log group takes two subscription filters at most. If the old tenant and another tool already use both, free one before you connect the new tenant.
+
+## CloudFormation names
+
+The CloudFormation templates create the same kinds of resources. `<prefix>` is the **ResourceNamePrefix** parameter, which defaults to the tenant name.
+
+| Template | Main resources | Role permissions |
+|---|---|---|
+| Configuration | Role `<prefix>-laceworkcwsrole-sa` | `SecurityAudit`, three read-only managed policies, and a read-only inline policy |
+| CloudTrail and Configuration | Role `<prefix>-laceworkcwssarole`. With **CreateTrail = Yes**: trail, SNS topic and SQS queue named `<prefix>-laceworkcws`, a log bucket, an access-log bucket and a KMS key | As Configuration, plus read and delete messages in its SQS queue, and read objects in the trail bucket |
+| Agentless scanning | Nested stacks and two self-managed StackSets. Roles named `<prefix>-...-<suffix>`: StackSet administration and execution, cross-account, ECS task, task execution and task event. A results bucket, a secret, and a VPC and ECS cluster per scanned region | Cross-account role: start and stop scan tasks, read and write the results bucket. Task role: create EBS snapshots, and read or delete only snapshots tagged `LWTAG_SIDEKICK` |
+| EKS audit logs | SNS topic, bucket and Firehose stream named `<prefix>-lacework-eks...`, a Firehose role and a cross-account role. One subscription filter stack per cluster | Read objects in the EKS bucket, subscribe to the SNS topic, and read log group, Firehose and cluster details |
+
+The cross-account roles trust `arn:aws:iam::434813966438:role/lacework-platform` with the tenant's external ID, as described above.
+
+These resources stay when you delete the stack: the CloudTrail log bucket, the agentless results bucket, the EKS bucket and the ECS service-linked role.
