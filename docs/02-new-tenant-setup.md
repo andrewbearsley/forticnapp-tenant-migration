@@ -2,7 +2,7 @@
 
 Do this before you change your cloud accounts or workloads. It has no production impact.
 
-1. Confirm the region. Note its agent server URL (see [5. Agents](05-agents.md)).
+1. Confirm the region. Note its agent server URL (see [6. Agents](06-agents.md)).
 2. Set up SSO, then add users and groups.
 3. Create resource groups.
 4. Create an agent access token per environment: **Settings > Configuration > Agent tokens > Add New**. Name the tokens after their environments.

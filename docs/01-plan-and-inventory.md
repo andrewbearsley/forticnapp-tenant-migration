@@ -25,6 +25,7 @@ No API key? Read the same lists in the console under **Settings**.
 ## Ask the platform team
 
 - How were the integrations created: CloudFormation, Terraform, or by hand?
+- How does Code Security connect: the GitHub app, or a CI pipeline? Who owns the GitHub organisation?
 - How do workloads get the agent token: image, environment variable, secret, Helm value?
 - Does anything call the FortiCNAPP API: SIEM, ticketing, scripts?
 - What history must you keep, and for how long?

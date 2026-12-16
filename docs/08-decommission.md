@@ -1,4 +1,4 @@
-# 7. Decommission
+# 8. Decommission
 
 Start after production soaks in the new tenant.
 
@@ -13,7 +13,7 @@ Start after production soaks in the new tenant.
    - Console wizard or by hand: delete the resources on the list from step 4. [AWS resources](aws-resources.md) shows what to look for. Agentless network resources carry `LWTAG_*` tags, not `lacework_tag`.
    - Keep a trail, bucket or SNS topic that the new tenant also uses.
 7. Check that no IAM role still trusts FortiCNAPP with the old tenant's external ID. In each scanned region, check EventBridge for a leftover agentless scan schedule. It starts a scan task every hour until you delete it.
-8. Disable the old SIEM channel and API keys.
+8. Disable the old SIEM channel and API keys. Delete the old container registry integration, then its IAM role. If the old tenant still has a codespace, delete it.
 9. Delete the old secrets.
 10. Close the old tenant.
 

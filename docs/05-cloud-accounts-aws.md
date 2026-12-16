@@ -1,6 +1,6 @@
-# 4. Cloud accounts (AWS)
+# 5. Cloud accounts (AWS)
 
-Connect the AWS accounts to the new tenant. The old integration keeps running until [7. Decommission](07-decommission.md).
+Connect the AWS accounts to the new tenant. The old integration keeps running until [8. Decommission](08-decommission.md).
 
 An account can connect to both tenants at the same time. The integrations have separate IAM roles. FortiCNAPP assumes a role only with its integration's external ID.
 

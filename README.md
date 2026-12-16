@@ -29,9 +29,9 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    P1["1. Plan"] --> P2["2. New tenant"] --> P3["3. SIEM"] --> P4["4. Cloud accounts"]
-    P4 --> P5["5. Agents"] --> P6["6. Cutover"] --> P7["7. Decommission"]
-    P6 -. "next environment" .-> P4
+    P1["1. Plan"] --> P2["2. New tenant"] --> P3["3. SIEM"] --> P4["4. Registries and code"]
+    P4 --> P5["5. Cloud accounts"] --> P6["6. Agents"] --> P7["7. Cutover"] --> P8["8. Decommission"]
+    P7 -. "next environment" .-> P5
 ```
 
 | Phase | Production impact | Rollback |
@@ -39,20 +39,21 @@ flowchart LR
 | [1. Plan and inventory](docs/01-plan-and-inventory.md) | None | n/a |
 | [2. Set up the new tenant](docs/02-new-tenant-setup.md) | None | n/a |
 | [3. Alerting and SIEM](docs/03-alerting-and-siem.md) | None. Duplicate alerts during the overlap | Disable the new channel |
-| [4. Cloud accounts](docs/04-cloud-accounts-aws.md) | None on workloads. Adds IAM roles and log resources | Delete the new integration and its resources |
-| [5. Agents](docs/05-agents.md) | One rolling deploy per service | Previous deployment revision |
-| [6. Cutover and rollback](docs/06-cutover-validation-rollback.md) | As phases 4 and 5 | As phases 4 and 5 |
-| [7. Decommission](docs/07-decommission.md) | None | Not possible after the old tenant closes |
+| [4. Registries and Code Security](docs/04-registries-and-code-security.md) | None on workloads. A short gap in pull request checks if the GitHub app moves | Delete the new integration |
+| [5. Cloud accounts](docs/05-cloud-accounts-aws.md) | None on workloads. Adds IAM roles and log resources | Delete the new integration and its resources |
+| [6. Agents](docs/06-agents.md) | One rolling deploy per service | Previous deployment revision |
+| [7. Cutover and rollback](docs/07-cutover-validation-rollback.md) | As phases 5 and 6 | As phases 5 and 6 |
+| [8. Decommission](docs/08-decommission.md) | None | Not possible after the old tenant closes |
 
 [AWS resources](docs/aws-resources.md) lists the roles, permissions and resources each integration creates.
 
-Do phases 4 to 6 in dev first, then work up to production. Fill in a [change runbook](templates/change-runbook.md) per environment. The cloud account steps cover AWS. Azure and GCP follow the same pattern.
+Do phase 4 once. Do phases 5 to 7 in dev first, then work up to production. Fill in a [change runbook](templates/change-runbook.md) per environment. The cloud account steps cover AWS. Azure and GCP follow the same pattern.
 
 ## Tools
 
 | Tool | Purpose |
 |---|---|
-| `scripts/inventory.sh` | Lists what a tenant has: integrations, agents, tokens, alerting, policies, users. Secrets stay out |
+| `scripts/inventory.sh` | Lists what a tenant has: integrations, registries, code repositories, agents, tokens, alerting, policies, users. Secrets stay out |
 | `scripts/compare.py` | Compares two inventories. Prints a checklist of what the new tenant still needs |
 
 ```bash

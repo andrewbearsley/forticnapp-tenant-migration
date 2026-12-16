@@ -1,4 +1,4 @@
-# 5. Agents
+# 6. Agents
 
 To move an agent, give it a new access token. The image and the agent version stay the same.
 

@@ -2,7 +2,7 @@
 
 What the AWS integration types create in an account, the permissions they grant, and the existing resources they change.
 
-The lists come from the public <a href="https://registry.terraform.io/namespaces/lacework" target="_blank">lacework Terraform modules</a>. The console wizard and the CloudFormation templates create the same kinds of resources, but names and grouping can differ. The deployment record in **Deployment History** (step 8 in [4. Cloud accounts](04-cloud-accounts-aws.md)) is the record for your account.
+The lists come from the public <a href="https://registry.terraform.io/namespaces/lacework" target="_blank">lacework Terraform modules</a>. The console wizard and the CloudFormation templates create the same kinds of resources, but names and grouping can differ. The deployment record in **Deployment History** (step 8 in [5. Cloud accounts](05-cloud-accounts-aws.md)) is the record for your account.
 
 ## Who can use the roles
 

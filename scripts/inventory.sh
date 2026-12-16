@@ -59,6 +59,16 @@ api /api/v2/ContainerRegistries | jq '[(.data // [])[] | {
     registryDomain: (.data.registryDomain // null)
   }] | sort_by(.name)' > "$OUT/container-registries.json"
 
+# Code repositories that Code Security has scanned. A tenant without Code Security
+# can refuse this call, so a failure gives an empty list, not an exit.
+if repos=$(lacework api get /api/v2/CodeSec/repositories/summary -p "$PROFILE" --noninteractive 2>/dev/null); then
+  jq '[(.data // [])[] | {provider, repository, defaultBranch}] | sort_by(.repository)' \
+    <<<"$repos" > "$OUT/code-repositories.json"
+else
+  echo "NOTE: no Code Security data read. code-repositories.json is empty." >&2
+  echo '[]' > "$OUT/code-repositories.json"
+fi
+
 # Alert channels: type and name only. The settings hold webhook URLs and keys.
 api /api/v2/AlertChannels | jq '[(.data // [])[] | {
     intgGuid, type, name, enabled: (.enabled == 1)
@@ -138,7 +148,7 @@ jq '[.[] | {hostname, os, agentVersion, status, mode,
   echo
   echo "| Object | Count |"
   echo "|---|---|"
-  for f in cloud-accounts container-registries alert-channels alert-rules report-rules \
+  for f in cloud-accounts container-registries code-repositories alert-channels alert-rules report-rules \
            resource-groups team-users agent-tokens vulnerability-exceptions \
            alert-profiles-custom policies-custom queries-custom agents; do
     echo "| $f | $(jq length "$OUT/$f.json") |"

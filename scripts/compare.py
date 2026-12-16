@@ -16,6 +16,7 @@ from pathlib import Path
 # File name, title, function that gives the match key for one record.
 SIMPLE = [
     ("container-registries", "Container registry integrations", lambda r: (r["type"], r.get("registryDomain") or r["name"])),
+    ("code-repositories", "Code repositories scanned", lambda r: (r.get("provider"), r["repository"])),
     ("alert-channels", "Alert channels", lambda r: (r["type"], r["name"])),
     ("alert-rules", "Alert rules", lambda r: r["name"]),
     ("report-rules", "Report rules", lambda r: r["name"]),

@@ -9,7 +9,7 @@ flowchart LR
 ```
 
 1. List the old channels and rules from the inventory.
-2. Create the same channel types in the new tenant. Give the new channel its own credentials, such as a new Splunk HEC token.
+2. Create the same channel types in the new tenant. Give the new channel its own credentials, such as a new Splunk HEC token. An email channel needs only the same recipients.
 3. Create the alert rules.
 4. In the SIEM, tag events with the source tenant.
 5. Turn on the new channel when the first environment moves.

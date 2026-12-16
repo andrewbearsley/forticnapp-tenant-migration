@@ -44,6 +44,18 @@ class CompareTest(unittest.TestCase):
         self.assertIn("- [ ] SplunkHec / siem", text)
         self.assertEqual(total, 1)
 
+    def test_code_repository_missing_in_target(self):
+        write(self.src, "code-repositories", [
+            {"provider": "GITHUB", "repository": "github.com/example/app", "defaultBranch": "main"},
+            {"provider": "GITHUB", "repository": "github.com/example/infra", "defaultBranch": "main"},
+        ])
+        write(self.tgt, "code-repositories", [
+            {"provider": "GITHUB", "repository": "github.com/example/app", "defaultBranch": "main"},
+        ])
+        text, total = compare.build(self.src, self.tgt)
+        self.assertIn("- [ ] GITHUB / github.com/example/infra", text)
+        self.assertEqual(total, 1)
+
     def test_users_match_case_insensitive(self):
         write(self.src, "team-users", [{"email": "A@example.com"}])
         write(self.tgt, "team-users", [{"email": "a@example.com"}])

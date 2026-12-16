@@ -1,6 +1,6 @@
 # Change runbook: FortiCNAPP tenant migration, `<environment>`
 
-Copy this file per environment.
+Copy this file per environment. The container registry and Code Security move once, in [4. Registries and Code Security](../docs/04-registries-and-code-security.md).
 
 | | |
 |---|---|
@@ -37,11 +37,11 @@ Copy this file per environment.
 
 ## Validation
 
-Use the checks in [6. Cutover and rollback](../docs/06-cutover-validation-rollback.md).
+Use the checks in [7. Cutover and rollback](../docs/07-cutover-validation-rollback.md).
 
 ## Impact
 
-- Cloud integrations: none on workloads. New IAM roles, plus the changes in [4. Cloud accounts](../docs/04-cloud-accounts-aws.md).
+- Cloud integrations: none on workloads. New IAM roles, plus the changes in [5. Cloud accounts](../docs/05-cloud-accounts-aws.md).
 - Agents: one rolling restart per containerised workload. Host agents take a config change. Same agent version.
 - Coverage: workloads report to the old or the new tenant throughout. Behaviour baselines start again in the new tenant.
 
