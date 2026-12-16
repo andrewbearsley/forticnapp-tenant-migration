@@ -2,7 +2,7 @@
 
 What the AWS integration types create in an account, the permissions they grant, and the existing resources they change.
 
-The lists come from the public <a href="https://registry.terraform.io/namespaces/lacework" target="_blank">lacework Terraform modules</a>. The console wizard and the CloudFormation templates create the same kinds of resources, but names and grouping can differ. The wizard's resource list (step 9 in [4. Cloud accounts](04-cloud-accounts-aws.md)) is the record for your account.
+The lists come from the public <a href="https://registry.terraform.io/namespaces/lacework" target="_blank">lacework Terraform modules</a>. The console wizard and the CloudFormation templates create the same kinds of resources, but names and grouping can differ. The deployment record in **Deployment History** (step 8 in [4. Cloud accounts](04-cloud-accounts-aws.md)) is the record for your account.
 
 ## Who can use the roles
 
@@ -79,7 +79,7 @@ Scans EC2 instance volumes for vulnerabilities, with no agent.
 
 | Resource | Detail |
 |---|---|
-| VPC, public subnet, internet gateway, route table, security group | Network for the scanner. You can give it an existing VPC instead |
+| VPC, public subnet, internet gateway, route table, security group | Network for the scanner. Tagged `LWTAG_*`. You can give it an existing VPC instead |
 | VPC flow log and CloudWatch log group | Logs for the scan network |
 | ECS cluster and task definition | Fargate cluster that runs the scanner |
 | EventBridge rule | Starts scans on a schedule |
