@@ -3,13 +3,13 @@
 ## Order
 
 1. Set up the new tenant and the SIEM channel. Do this once.
-2. For each environment, lowest first:
+2. Start with dev and work up to production, one environment at a time:
    1. Connect the cloud accounts.
    2. Move the agents. Move one service first.
    3. Soak for the period your change board sets.
 3. Decommission after production soaks.
 
-Run `compare.py` after each environment.
+Run `compare.py` before you start an environment.
 
 ## Checks
 
@@ -39,6 +39,6 @@ The old tenant keeps running. A rollback is a config change.
 | A service fails to start after the deploy | Move one service first. Keep the previous revision |
 | Agents don't connect | Check the first service before the rest |
 | Duplicate alerts | Tag by tenant in the SIEM. Tell the SOC |
-| A rule or policy setting is missing | Run `compare.py` before each environment |
+| A rule or policy setting is missing | Run `compare.py` before you start an environment |
 | Fewer behaviour alerts at first | Expected while baselines build |
 | History lost | Export before the old tenant closes |

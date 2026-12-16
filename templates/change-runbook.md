@@ -1,6 +1,6 @@
 # Change runbook: FortiCNAPP tenant migration, `<environment>`
 
-Copy this file for each environment.
+Copy this file per environment.
 
 | | |
 |---|---|

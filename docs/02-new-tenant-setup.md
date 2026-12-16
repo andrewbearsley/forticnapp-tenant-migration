@@ -5,7 +5,10 @@ Do this before you change your cloud accounts or workloads. It has no production
 1. Confirm the region. Note its agent server URL (see [5. Agents](05-agents.md)).
 2. Set up SSO, then add users and groups.
 3. Create resource groups.
-4. Create one agent access token for each environment: **Settings > Configuration > Agent Tokens**. Name each token after its environment.
+4. Create an agent access token per environment: **Settings > Configuration > Agent tokens > Add New**. Name the tokens after their environments.
+
+   ![Create access token form, name production](images/create-agent-token.png)
+
 5. Create custom policies and queries.
 6. Set built-in policies to match the old tenant. `compare.py` lists the differences.
 7. Create vulnerability and policy exceptions.

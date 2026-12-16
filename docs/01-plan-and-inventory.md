@@ -24,18 +24,18 @@ No API key? Read the same lists in the console under **Settings**.
 
 ## Ask the platform team
 
-- How was each integration created: CloudFormation, Terraform, or by hand?
+- How were the integrations created: CloudFormation, Terraform, or by hand?
 - How do workloads get the agent token: image, environment variable, secret, Helm value?
 - Does anything call the FortiCNAPP API: SIEM, ticketing, scripts?
 - What history must you keep, and for how long?
-- Which region is each tenant in?
+- Which region is the new tenant in?
 
 ## Write the plan
 
-For each environment, record:
+Record, per environment:
 
 - the cloud accounts
 - the services or hosts with agents, and their token source
 - the change window, the change owner and the rollback owner
 
-Then fill in one [change runbook](../templates/change-runbook.md) for each environment.
+Then fill in a [change runbook](../templates/change-runbook.md) per environment.

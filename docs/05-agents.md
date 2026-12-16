@@ -2,7 +2,7 @@
 
 To move an agent, give it a new access token. The image and the agent version stay the same.
 
-An agent reads one token, so it reports to one tenant. A rolling deploy moves the workloads. New tasks report to the new tenant. Old tasks report to the old tenant until they stop.
+An agent reads one token and reports to that tenant. A rolling deploy moves the workloads. New tasks report to the new tenant. Old tasks report to the old tenant until they stop.
 
 ```mermaid
 sequenceDiagram
@@ -53,7 +53,7 @@ The agent runs as a sidecar, an embedded agent or a host agent. Change the token
 ## Linux hosts
 
 1. Set the new token in `/var/lib/lacework/config/config.json`: `{"tokens": {"accesstoken": "<token>"}}`.
-2. Push the change with your usual tool, for example Systems Manager or Ansible.
+2. Push the change with your usual tool, such as Systems Manager or Ansible.
 3. Update launch templates and images for new hosts.
 
 The Administration Guide says the agent applies `config.json` changes within 60 seconds. Test a token change on one host first.
@@ -62,7 +62,7 @@ The Administration Guide says the agent applies `config.json` changes within 60 
 
 ## Kubernetes
 
-1. Write the new token to a values file, for example `token.yaml` with `laceworkConfig.accessToken: <token>`.
+1. Write the new token to `token.yaml`: `laceworkConfig.accessToken: <token>`.
 2. Upgrade with the chart version you run now, so the agent version stays the same:
 
    ```bash
