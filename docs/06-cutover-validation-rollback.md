@@ -1,0 +1,44 @@
+# 6. Cutover and rollback
+
+## Order
+
+1. Set up the new tenant and the SIEM channel. Do this once.
+2. For each environment, lowest first:
+   1. Connect the cloud accounts.
+   2. Move the agents. Move one service first.
+   3. Soak for the period your change board sets.
+3. Decommission after production soaks.
+
+Run `compare.py` after each environment.
+
+## Checks
+
+- [ ] The new integration shows OK. The old integration still shows OK.
+- [ ] Account resources and CloudTrail events show in the new tenant.
+- [ ] New tasks or hosts show in the new tenant.
+- [ ] Old tasks go inactive in the old tenant.
+- [ ] Service health checks are normal after the deploy.
+- [ ] A test alert reaches the SIEM, tagged with the new tenant.
+
+## Rollback
+
+| Change | Rollback |
+|---|---|
+| Cloud integration | Delete the new stack |
+| ECS agents | Previous task definition revision |
+| Host agents | Old token in `config.json` |
+| Kubernetes agents | `helm rollback` |
+| SIEM channel | Disable the new channel |
+
+The old tenant keeps running. A rollback is a config change.
+
+## Risks
+
+| Risk | Mitigation |
+|---|---|
+| A service fails to start after the deploy | Move one service first. Keep the previous revision |
+| Agents don't connect | Check the first service before the rest |
+| Duplicate alerts | Tag by tenant in the SIEM. Tell the SOC |
+| A rule or policy setting is missing | Run `compare.py` before each environment |
+| Fewer behaviour alerts at first | Expected while baselines build |
+| History lost | Export before the old tenant closes |

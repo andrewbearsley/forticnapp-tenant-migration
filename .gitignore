@@ -1,0 +1,6 @@
+# Inventories hold tenant data. Keep them out of git.
+inventory/
+inventory-*/
+checklist.md
+*.json
+__pycache__/
