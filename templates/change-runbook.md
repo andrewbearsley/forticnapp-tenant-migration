@@ -13,7 +13,7 @@ Copy this file per environment.
 
 | Cloud account | Integrations | Method |
 |---|---|---|
-| `<id>` | `<Configuration, CloudTrail, Agentless>` | `<CloudFormation or Terraform>` |
+| `<id>` | `<Configuration, CloudTrail, Agentless>` | `<console wizard, CloudFormation or Terraform>` |
 
 | Workload | Agent type | Token source |
 |---|---|---|
@@ -29,7 +29,7 @@ Copy this file per environment.
 
 | # | Step | Expected result |
 |---|---|---|
-| 1 | Deploy the integration template in `<account>` | Integration OK in the new tenant |
+| 1 | Connect `<account>` to the new tenant. Save the resource list | Integration OK in the new tenant |
 | 2 | Check the old integration | Still OK |
 | 3 | Move `<first workload>` to the new token | Deploy completes. Health checks pass |
 | 4 | Check `<first workload>` in the new tenant | Agents show within an hour |
@@ -58,6 +58,6 @@ Roll back if a workload fails its health checks, or if agents don't show in the 
 
 | Change | Action |
 |---|---|
-| Integration | Delete the new stack |
+| Integration | Delete the new integration and its resources |
 | Containerised agents | Deploy the previous revision |
 | Host agents | Set the old token again |

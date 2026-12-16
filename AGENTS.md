@@ -9,6 +9,7 @@ A guide and two read-only tools for moving from one FortiCNAPP (formerly Lacewor
 ```
 README.md                 # Overview, key facts, tools
 docs/01..07-*.md          # One file per phase, in run order
+docs/aws-resources.md     # What the AWS integrations create
 templates/change-runbook.md  # Per-environment change template
 scripts/inventory.sh      # Read-only tenant inventory (lacework CLI, jq)
 scripts/compare.py        # Two inventories in, checklist out. Standard library only

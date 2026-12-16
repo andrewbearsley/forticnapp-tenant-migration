@@ -39,10 +39,12 @@ flowchart LR
 | [1. Plan and inventory](docs/01-plan-and-inventory.md) | None | n/a |
 | [2. Set up the new tenant](docs/02-new-tenant-setup.md) | None | n/a |
 | [3. Alerting and SIEM](docs/03-alerting-and-siem.md) | None. Duplicate alerts during the overlap | Disable the new channel |
-| [4. Cloud accounts](docs/04-cloud-accounts-aws.md) | None on workloads. Adds IAM roles | Delete the new stack |
+| [4. Cloud accounts](docs/04-cloud-accounts-aws.md) | None on workloads. Adds IAM roles and log resources | Delete the new integration and its resources |
 | [5. Agents](docs/05-agents.md) | One rolling deploy per service | Previous deployment revision |
 | [6. Cutover and rollback](docs/06-cutover-validation-rollback.md) | As phases 4 and 5 | As phases 4 and 5 |
 | [7. Decommission](docs/07-decommission.md) | None | Not possible after the old tenant closes |
+
+[AWS resources](docs/aws-resources.md) lists the roles, permissions and resources each integration creates.
 
 Do phases 4 to 6 in dev first, then work up to production. Fill in a [change runbook](templates/change-runbook.md) per environment. The cloud account steps cover AWS. Azure and GCP follow the same pattern.
 

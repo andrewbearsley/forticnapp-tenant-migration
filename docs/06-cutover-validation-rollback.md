@@ -24,7 +24,7 @@ Run `compare.py` before you start an environment.
 
 | Change | Rollback |
 |---|---|
-| Cloud integration | Delete the new stack |
+| Cloud integration | Delete the new integration and its resources |
 | ECS agents | Previous task definition revision |
 | Host agents | Old token in `config.json` |
 | Kubernetes agents | `helm rollback` |
